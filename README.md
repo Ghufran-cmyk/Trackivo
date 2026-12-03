@@ -292,10 +292,10 @@ The database seeder provisions four pre-configured accounts representing each sy
 
 | Role | Name | Email Address | Password | Access Privileges & Scope |
 | :--- | :--- | :--- | :--- | :--- |
-| **Administrator** | System Administrator | `admin@trackivo.com` | `password` | Full system access: manage carriers, locations, user accounts, delay threshold settings, audit logs, and shipment purge. |
-| **Logistics Operator** | Operations Specialist | `operator@trackivo.com` | `password` | Operational access: create shipments, advance state machine, log tracking events, report and resolve exceptions. |
-| **Customer** | Ghufran | `customer1@trackivo.com` | `password` | Consignee portal: view only personal consignments (`PT Nusantara Logistik`), cargo items, and transit timeline. |
-| **Customer** | Fadlur | `customer2@trackivo.com` | `password` | International consignee portal: view personal consignments (`Pacific Trade Co.`). |
+| **Administrator** | System Administrator | `admin@trackivo.com` | `-` | Full system access: manage carriers, locations, user accounts, delay threshold settings, audit logs, and shipment purge. |
+| **Logistics Operator** | Operations Specialist | `operator@trackivo.com` | `-` | Operational access: create shipments, advance state machine, log tracking events, report and resolve exceptions. |
+| **Customer** | Ghufran | `customer1@trackivo.com` | `-` | Consignee portal: view only personal consignments (`PT Nusantara Logistik`), cargo items, and transit timeline. |
+| **Customer** | Fadlur | `customer2@trackivo.com` | `-` | International consignee portal: view personal consignments (`Pacific Trade Co.`). |
 
 ---
 
