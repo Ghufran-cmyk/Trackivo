@@ -975,8 +975,7 @@
             <div class="bg-[#16231B] rounded-[28px] px-6 py-10 sm:px-10 sm:py-12 lg:py-14 text-center shadow-[0_24px_60px_-20px_rgba(17,28,22,0.35)] editorial-reveal overflow-hidden">
                 
                 <!-- Pil Badge Atas -->
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-medium text-[#D8E2DC]">
-                    <span class="w-1.5 h-1.5 rounded-full bg-[#6FA37F]"></span>
+                <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-white/[0.06] border border-white/10 text-xs font-medium text-[#D8E2DC]">
                     <span>Pelacakan Kargo Real-Time Tanpa Login</span>
                 </div>
 
@@ -1089,12 +1088,6 @@
                     <p class="mt-4 max-w-sm text-sm leading-[1.75] text-[#F5F2EB]/65 font-normal">
                         Platform visibilitas rantai pasok dan logistik kargo enterprise dengan keakuratan data real-time antar pelabuhan niaga dunia.
                     </p>
-                    <div class="mt-6 flex flex-wrap items-center gap-2">
-                        <span class="text-xs font-medium text-[#8FB09A] mr-1">Peran Terintegrasi:</span>
-                        <span class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-[#F5F2EB]/80">Administrator</span>
-                        <span class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-[#F5F2EB]/80">Operator</span>
-                        <span class="px-2.5 py-1 rounded-full bg-white/[0.05] border border-white/10 text-xs font-medium text-[#F5F2EB]/80">Customer</span>
-                    </div>
                 </div>
 
                 <!-- Kolom Tengah: Navigasi (md:col-span-3 lg:col-span-3 lg:col-start-7) -->

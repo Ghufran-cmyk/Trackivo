@@ -79,37 +79,34 @@
     <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2">
         <nav class="flex items-center justify-between">
             <!-- Brand Logo in Dark-Sage Badge -->
-            <a href="{{ url('/') }}" class="group inline-flex items-center space-x-3 transition">
+            <a href="{{ url('/') }}" class="group inline-flex items-center transition shrink-0">
                 <div class="bg-[#243329] hover:bg-[#1E3126] group-hover:bg-[#1E3126] px-4 py-2 rounded-full border border-white/10 flex items-center shadow-sm transition">
                     <img src="{{ asset('images/logonama.png') }}" alt="Trackivo Logo" class="h-6 sm:h-7 w-auto object-contain">
                 </div>
-                <span class="hidden md:inline-flex items-center text-xs font-semibold uppercase tracking-wider text-[#556E5C] bg-[#DFE1D8]/60 px-3 py-1 rounded-full border border-[#DFE1D8]">
-                    Public Tracking Portal
-                </span>
             </a>
 
             <!-- Right Action: Navigation Links -->
-            <div class="flex items-center gap-2.5 sm:gap-3">
-                <a href="{{ url('/') }}" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-transparent hover:bg-[#16231B]/[0.06] border border-[#16231B]/15 text-[#16231B] text-xs sm:text-sm font-medium transition">
-                    <svg class="w-4 h-4 text-[#4E6E58] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+                <a href="{{ url('/') }}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-transparent hover:bg-[#16231B]/[0.06] border border-[#16231B]/15 text-[#16231B] text-xs leading-4 font-semibold whitespace-nowrap transition">
+                    <svg class="w-3.5 h-3.5 text-[#4E6E58] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
                     <span class="hidden sm:inline">Kembali ke Beranda</span>
                     <span class="sm:hidden">Beranda</span>
                 </a>
 
                 @auth
-                    <a href="{{ route('dashboard') }}" class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-[#243329] hover:bg-[#1B271F] text-white text-xs font-semibold shadow-sm transition">
+                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#243329] hover:bg-[#1B271F] border border-transparent text-white text-xs leading-4 font-semibold whitespace-nowrap shadow-sm transition">
                         <span>Kembali ke Dashboard</span>
-                        <svg class="w-4 h-4 text-[#C8D3BE]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                        <svg class="w-3.5 h-3.5 text-[#C8D3BE] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-white hover:bg-[#F5F6F1] text-[#243329] border border-[#DFE1D8] text-xs font-semibold shadow-sm transition">
+                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#F5F6F1] text-[#243329] border border-[#DFE1D8] text-xs leading-4 font-semibold whitespace-nowrap shadow-sm transition">
                         <span>Masuk ke Portal</span>
-                        <svg class="w-3.5 h-3.5 text-[#556E5C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
+                        <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
                         </svg>
                     </a>
                 @endauth
@@ -127,8 +124,7 @@
             <div class="absolute -left-10 -top-10 w-60 h-60 bg-[#C8D3BE]/10 rounded-full blur-2xl pointer-events-none"></div>
 
             <div class="relative z-10 max-w-2xl mx-auto text-center">
-                <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-[#C8D3BE] border border-white/10 mb-3">
-                    <span class="w-2 h-2 rounded-full bg-[#C8D3BE] animate-pulse"></span>
+                <span class="inline-flex items-center justify-center px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 text-[#C8D3BE] border border-white/10 mb-3">
                     <span>Pelacakan Kargo Real-Time Tanpa Login</span>
                 </span>
 
@@ -205,17 +201,22 @@
                         <div class="flex flex-wrap items-center gap-2">
                             <!-- Status Pengiriman Lembut -->
                             @php
+                                $normalizedStatus = strtoupper((string) $shipment->status);
                                 $statusStyles = [
                                     'CREATED'    => 'bg-[#F0F2ED] text-[#4F594D] border-[#DCE0D7]',
+                                    'PENDING'    => 'bg-[#F7EFE1] text-[#9A6721] border-[#E6D8BF]',
                                     'BOOKED'     => 'bg-[#F7EFE1] text-[#9A6721] border-[#E6D8BF]',
                                     'PICKED_UP'  => 'bg-[#EDF1EC] text-[#3E5544] border-[#D3DEC6]',
                                     'IN_TRANSIT' => 'bg-[#F7EFE1] text-[#9A6721] border-[#E6D8BF]',
+                                    'CUSTOMS'    => 'bg-[#F0F2ED] text-[#4F594D] border-[#DCE0D7]',
                                     'DELIVERED'  => 'bg-[#E6F0E9] text-[#2F6846] border-[#C8DACD]',
+                                    'DELAYED'    => 'bg-[#F9E6E6] text-[#B84242] border-[#F0C9C9]',
+                                    'EXCEPTION'  => 'bg-[#F9E6E6] text-[#B84242] border-[#F0C9C9]',
                                     'CANCELLED'  => 'bg-[#F9E6E6] text-[#B84242] border-[#F0C9C9]',
                                 ];
                             @endphp
-                            <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border {{ $statusStyles[$shipment->status] ?? 'bg-[#F0F2ED] text-[#4F594D] border-[#DCE0D7]' }}">
-                                <span class="w-2 h-2 rounded-full {{ in_array($shipment->status, ['DELIVERED', 'IN_TRANSIT']) ? 'bg-[#556E5C]' : 'bg-[#9A6721]' }}"></span>
+                            <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border {{ $statusStyles[$normalizedStatus] ?? 'bg-[#F0F2ED] text-[#4F594D] border-[#DCE0D7]' }}">
+                                <span class="w-2 h-2 rounded-full bg-current"></span>
                                 <span>STATUS: {{ $shipment->status }}</span>
                             </span>
 
@@ -350,14 +351,11 @@
                 <div class="bg-white rounded-[24px] border border-[#DFE1D8]/80 shadow-[0_4px_20px_rgba(28,30,27,0.04)] overflow-hidden">
                     <div class="p-5 sm:p-6 border-b border-[#DFE1D8]/60 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                         <div>
-                            <div class="flex items-center space-x-2">
-                                <span class="h-2.5 w-2.5 rounded-full bg-[#556E5C] animate-pulse"></span>
-                                <h3 class="text-sm font-bold text-[#1C1E1B] uppercase tracking-wider">
-                                    Peta Rute & Titik Checkpoint Geospasial
-                                </h3>
-                            </div>
+                            <h3 class="text-sm font-bold text-[#1C1E1B] uppercase tracking-wider">
+                                Peta Rute & Titik Checkpoint Geospasial
+                            </h3>
                             <p class="text-xs text-[#6F756C] mt-0.5">
-                                Visualisasi spasial rute kargo dari titik asal (Origin), riwayat checkpoint yang telah dilalui, hingga destinasi akhir.
+                                Jalur perjalanan kargo dari lokasi asal, titik transit, hingga tujuan akhir.
                             </p>
                         </div>
 
