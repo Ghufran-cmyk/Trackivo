@@ -611,6 +611,7 @@
 @push('scripts')
 <!-- Leaflet.js Official CDN -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+@include('partials.leaflet-layer-switcher')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         // =========================================================================
@@ -1107,10 +1108,7 @@
             minZoom: 1
         }).setView([15, 10], 2);
 
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
-        }).addTo(map);
+        window.TrackivoLeaflet.initBaseLayers(map);
 
         const routesLayer = L.layerGroup().addTo(map);
         const markersLayer = L.layerGroup().addTo(map);
@@ -1229,6 +1227,7 @@
                     weight: 2,
                     fillOpacity: 0.9,
                 }).bindTooltip(`${escapeHtml(s.origin.code)} (Origin)`, { direction: 'top', offset: [0, -4] });
+                originPoint._trackivoPointRole = 'origin';
                 routesLayer.addLayer(originPoint);
 
                 // Titik kecil Destination
@@ -1239,6 +1238,7 @@
                     weight: 2,
                     fillOpacity: 0.9,
                 }).bindTooltip(`${escapeHtml(s.destination.code)} (Destination)`, { direction: 'top', offset: [0, -4] });
+                destPoint._trackivoPointRole = 'destination';
                 routesLayer.addLayer(destPoint);
 
                 // Custom DivIcon Marker Current Location
@@ -1257,10 +1257,13 @@
                     iconSvg = `<svg style="width:16px;height:16px" viewBox="0 0 24 24" fill="currentColor"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-2 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>`;
                 }
 
+                const modeClass = s.transport_mode === 'OCEAN' ? 'trackivo-mode-ocean' : (s.transport_mode === 'AIR' ? 'trackivo-mode-air' : 'trackivo-mode-land');
+                const delayClass = s.delay_severity === 'HIGH' ? 'trackivo-delay-high' : (s.delay_severity === 'MEDIUM' ? 'trackivo-delay-medium' : '');
+
                 const markerHtml = `
-                    <div style="background-color: ${modeColor}; color: #ffffff; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid ${ringBorder}; box-shadow: ${ringShadow}; display: flex; align-items: center; justify-content: center; position: relative;">
+                    <div class="trackivo-marker-badge ${modeClass} ${delayClass}" style="background-color: ${modeColor}; color: #ffffff; width: 34px; height: 34px; border-radius: 50%; border: 2.5px solid ${ringBorder}; box-shadow: ${ringShadow}; display: flex; align-items: center; justify-content: center; position: relative;">
                         ${iconSvg}
-                        ${isDelayed ? `<span style="position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; background-color: ${ringBorder}; border-radius: 50%; border: 1.5px solid #ffffff;"></span>` : ''}
+                        ${isDelayed ? `<span class="trackivo-delay-dot" style="position: absolute; top: -3px; right: -3px; width: 10px; height: 10px; background-color: ${ringBorder}; border-radius: 50%; border: 1.5px solid #ffffff;"></span>` : ''}
                     </div>
                 `;
 
@@ -1282,6 +1285,10 @@
                 map.fitBounds(L.latLngBounds(boundsPoints).pad(isMobile ? 0.08 : 0.12), {
                     padding: isMobile ? [12, 12] : [24, 24]
                 });
+            }
+
+            if (window.TrackivoLeaflet && typeof window.TrackivoLeaflet.applyMapTheme === 'function') {
+                window.TrackivoLeaflet.applyMapTheme(map);
             }
         }
 

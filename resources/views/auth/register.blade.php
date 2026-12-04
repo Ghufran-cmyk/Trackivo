@@ -88,9 +88,9 @@
             <!-- Header Atas Panel Kiri -->
             <div class="relative z-10 p-3 sm:p-4 md:p-5 flex items-center justify-between pointer-events-none">
                 <!-- Badge Logo Gelap Semi-Transparan -->
-                <div class="bg-[#243329]/80 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/10 flex items-center pointer-events-auto shadow-sm">
+                <a href="{{ url('/') }}" title="Kembali ke Beranda" aria-label="Kembali ke Beranda Trackivo" class="bg-[#243329]/80 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/10 flex items-center pointer-events-auto cursor-pointer relative z-20 shadow-sm transition-all duration-200 hover:opacity-90 hover:scale-[1.03] hover:border-white/25">
                     <img src="{{ asset('images/logonama.png') }}" alt="Trackivo" class="h-6 sm:h-7 md:h-8 w-auto object-contain">
-                </div>
+                </a>
 
                 <!-- Pil Petunjuk Interaksi 360 Derajat -->
                 <div class="bg-[#243329]/70 backdrop-blur-md text-[#E6ECE4] text-[10px] sm:text-[11px] px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full border border-white/10 pointer-events-none flex items-center space-x-1.5 shadow-sm">

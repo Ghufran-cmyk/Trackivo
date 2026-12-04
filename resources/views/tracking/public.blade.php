@@ -567,6 +567,7 @@
     <!-- Leaflet Map Script (Hanya jika shipment ditemukan) -->
     @if($searched && $shipment && $mapData)
         <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+        @include('partials.leaflet-layer-switcher')
         <script>
             document.addEventListener('DOMContentLoaded', function () {
                 const mapData = @json($mapData);
@@ -581,20 +582,16 @@
                     minZoom: 1
                 }).setView(defaultCenter, 4);
 
-                // OpenStreetMap Tile Layer resmi dengan atribusi
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    maxZoom: 19,
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors'
-                }).addTo(map);
+                window.TrackivoLeaflet.initBaseLayers(map);
 
                 const boundsPoints = [];
                 const traveledPoints = [];
 
                 // Factory helper DivIcon kustom selaras dengan tema sage
-                function createDivIcon(bgColor, textColor, innerHtml, size = 32) {
+                function createDivIcon(bgColor, textColor, innerHtml, size = 32, roleClass = '') {
                     return L.divIcon({
                         className: 'custom-map-icon',
-                        html: `<div style="background-color: ${bgColor}; color: ${textColor}; width: ${size}px; height: ${size}px; border-radius: 50%; border: 2.5px solid #ffffff; box-shadow: 0 4px 10px rgba(28,30,27,0.25); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">${innerHtml}</div>`,
+                        html: `<div class="trackivo-hub-badge ${roleClass}" style="background-color: ${bgColor}; color: ${textColor}; width: ${size}px; height: ${size}px; border-radius: 50%; border: 2.5px solid #ffffff; box-shadow: 0 4px 10px rgba(28,30,27,0.25); display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 13px;">${innerHtml}</div>`,
                         iconSize: [size, size],
                         iconAnchor: [size / 2, size / 2],
                         popupAnchor: [0, -(size / 2 + 4)]
@@ -611,7 +608,7 @@
                         <svg style="width:16px;height:16px" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
                         </svg>
-                    `, 34);
+                    `, 34, 'trackivo-hub-origin');
 
                     const originPopup = `
                         <div style="font-size: 12px; line-height: 1.4; min-width: 200px;">
@@ -641,7 +638,7 @@
                         const isException = Boolean(ev.is_exception);
                         const bgColor = isException ? '#B84242' : '#9A6721';
                         const iconHtml = isException ? '!' : `<span style="width: 7px; height: 7px; background-color: #ffffff; border-radius: 50%;"></span>`;
-                        const evIcon = createDivIcon(bgColor, '#ffffff', iconHtml, isException ? 28 : 24);
+                        const evIcon = createDivIcon(bgColor, '#ffffff', iconHtml, isException ? 28 : 24, isException ? 'trackivo-hub-exception' : 'trackivo-hub-checkpoint');
 
                         const evPopup = `
                             <div style="font-size: 12px; line-height: 1.4; min-width: 220px;">
@@ -672,7 +669,7 @@
                         <svg style="width:16px;height:16px" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
                         </svg>
-                    `, 34);
+                    `, 34, 'trackivo-hub-destination');
 
                     const destPopup = `
                         <div style="font-size: 12px; line-height: 1.4; min-width: 200px;">
@@ -719,6 +716,10 @@
                         dashArray: '6, 8',
                         opacity: 0.7
                     }).addTo(map);
+                }
+
+                if (window.TrackivoLeaflet && typeof window.TrackivoLeaflet.applyMapTheme === 'function') {
+                    window.TrackivoLeaflet.applyMapTheme(map);
                 }
 
                 // 5. Fit Bounds ke seluruh koordinat

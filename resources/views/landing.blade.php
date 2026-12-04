@@ -307,6 +307,15 @@
             }
         }
 
+        #layanan-bg-photo {
+            transform: translate3d(0%, 0%, 0) scale(1);
+            transform-origin: center center;
+            will-change: transform;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            transition: transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
         /* Seksi #performa — Ambient floating mikro horizontal (menjaga sumbu Y tetap terkunci di titik belahan) */
         @keyframes planeAmbientFloat {
             0%, 100% {
@@ -319,9 +328,28 @@
         .plane-ambient-float {
             animation: planeAmbientFloat 6s ease-in-out infinite;
         }
-        @media (prefers-reduced-motion: reduce) {
-            .plane-ambient-float {
-                animation: none !important;
+
+        /* Seksi #performa — State Animasi Tirai Hijau & Statistik (Desktop >= 1024px) */
+        @media (min-width: 1024px) {
+            #performa .integrity-curtain-group {
+                transform: translate3d(62%, 0, 0);
+                transition: transform 1.95s cubic-bezier(0.22, 1, 0.36, 1);
+            }
+            #performa #performa-stats-wrap {
+                opacity: 0;
+                transform: translate3d(0, 16px, 0);
+                transition: opacity 0.65s ease 1.05s, transform 0.65s ease 1.05s;
+            }
+            #performa.is-revealed .integrity-curtain-group {
+                transform: translate3d(0, 0, 0);
+            }
+            #performa.is-revealed #performa-stats-wrap {
+                opacity: 1;
+                transform: translate3d(0, 0, 0);
+            }
+            #performa.is-resetting .integrity-curtain-group,
+            #performa.is-resetting #performa-stats-wrap {
+                transition: none !important;
             }
         }
 
@@ -516,6 +544,7 @@
 
             </div>
         </div>
+        </div>
     </section>
 
     <!-- ===================================================================== -->
@@ -530,7 +559,7 @@
                          src="{{ asset('images/landing/trust-port.jpg') }}" 
                          alt="Operasional Pelabuhan & Terminal Kontainer Trackivo" 
                          loading="lazy" 
-                         class="w-full h-full object-cover object-center transition-transform duration-700 ease-out scale-100 will-change-transform" />
+                         class="w-full h-full object-cover object-center" />
                 </div>
             </div>
             
@@ -655,6 +684,7 @@
                 </div>
 
             </div>
+        </div>
         </div>
     </section>
 
@@ -789,59 +819,66 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- G. SEKSI 5 — "DIBANGUN ATAS KEPERCAYAAN" V-PEEL OPENING (#performa, 1 Layar Penuh Anti-Kepotong) -->
+    <!-- G. SEKSI 5 — "DIBANGUN ATAS KEPERCAYAAN" V-PEEL OPENING (#performa, Auto-Play) -->
     <!-- ===================================================================== -->
-    <section id="performa" class="scroll-mt-0 relative overflow-hidden bg-[#F3EFE6] min-h-[100svh] lg:h-[100svh] lg:max-h-[900px] flex flex-col lg:flex-row items-center py-0">
-        
-        <!-- Bidang Hijau Solid #111C16 dengan Efek Belahan V-Peel Bézier Halus di Ekor Pesawat (Desktop lg:) -->
-        <svg viewBox="0 0 1440 900" 
-             preserveAspectRatio="none" 
-             class="hidden lg:block absolute -top-1 -bottom-1 -left-1 w-[calc(100%+4px)] h-[calc(100%+8px)] pointer-events-none z-0" 
-             aria-hidden="true">
-            <defs>
-                <!-- Filter Blur Halus Alami untuk Bayangan Lipatan (rgba(17,28,22,0.18)) -->
-                <filter id="vPeelSmoothShadow" x="-10%" y="-10%" width="140%" height="130%">
-                    <feGaussianBlur in="SourceAlpha" stdDeviation="22" />
-                    <feFlood flood-color="#111C16" flood-opacity="0.18" result="color" />
-                    <feComposite in2="SourceGraphic" in="color" operator="in" result="shadow" />
-                    <feComposite in="SourceGraphic" in2="shadow" operator="over" />
-                </filter>
-            </defs>
+    <section id="performa" class="scroll-mt-0 relative overflow-hidden bg-[#F3EFE6]">
+        <div id="performa-sticky-viewport" class="relative w-full min-h-[100svh] lg:h-screen lg:overflow-hidden flex flex-col lg:flex-row items-center py-0 bg-[#F3EFE6]">
 
-            <!-- Lapisan Bayangan Lembut Alami di Atas Krem (#F3EFE6) digeser halus ke kanan -->
-            <path d="M -10,-10 L 820,-10 C 745,165 685,392 580,450 C 685,508 745,735 820,910 L -10,910 Z" 
-                  transform="translate(10, 0)"
-                  fill="rgba(17,28,22,0.18)" 
-                  filter="url(#vPeelSmoothShadow)" />
+        <!-- LAYER 2 (Desktop lg:): Tirai Hijau + Pesawat Terkunci Satu Kesatuan (z-20) -->
+        <div id="performa-curtain-plane-wrap" class="integrity-curtain-group hidden lg:block lg:absolute lg:inset-0 lg:z-20 pointer-events-none will-change-transform">
+            <!-- Ekstensi Latar Hijau Gelap #111C16 ke Kiri agar Layar Tertutup Penuh Saat Awal Scroll -->
+            <div class="absolute -top-1 -bottom-1 -left-[150vw] w-[calc(150vw+4px)] bg-[#111C16] pointer-events-none" aria-hidden="true"></div>
 
-            <!-- Bidang Utama Hijau 100% Satu Warna Solid #111C16 dengan Kurva Bézier Halus Anggun -->
-            <path d="M -10,-10 L 820,-10 C 745,165 685,392 580,450 C 685,508 745,735 820,910 L -10,910 Z" 
-                  fill="#111C16" />
+            <!-- Bidang Hijau Solid #111C16 dengan Efek Belahan V-Peel Bézier Halus di Ekor Pesawat (Desktop lg:) -->
+            <svg viewBox="0 0 1440 900" 
+                 preserveAspectRatio="none" 
+                 class="absolute -top-1 -bottom-1 -left-1 w-[calc(100%+4px)] h-[calc(100%+8px)] pointer-events-none z-0" 
+                 aria-hidden="true">
+                <defs>
+                    <!-- Filter Blur Halus Alami untuk Bayangan Lipatan (rgba(17,28,22,0.18)) -->
+                    <filter id="vPeelSmoothShadow" x="-10%" y="-10%" width="140%" height="130%">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="22" />
+                        <feFlood flood-color="#111C16" flood-opacity="0.18" result="color" />
+                        <feComposite in2="SourceGraphic" in="color" operator="in" result="shadow" />
+                        <feComposite in="SourceGraphic" in2="shadow" operator="over" />
+                    </filter>
+                </defs>
 
-            <!-- Garis Tepi Stroke Super Tipis dan Halus di Sepanjang Kurva Bukaan -->
-            <path d="M 820,-10 C 745,165 685,392 580,450 C 685,508 745,735 820,910" 
-                  fill="none" 
-                  stroke="rgba(255,255,255,0.07)" 
-                  stroke-width="1.5" />
-        </svg>
+                <!-- Lapisan Bayangan Lembut Alami di Atas Krem (#F3EFE6) digeser halus ke kanan -->
+                <path d="M -10,-10 L 820,-10 C 745,165 685,392 580,450 C 685,508 745,735 820,910 L -10,910 Z" 
+                      transform="translate(10, 0)"
+                      fill="rgba(17,28,22,0.18)" 
+                      filter="url(#vPeelSmoothShadow)" />
 
-        <!-- Visual Pesawat Kargo Terkunci Presisi di Titik Belahan (Desktop lg: Absolute Lock 40.5%, 50%) -->
-        <div class="hidden lg:block lg:absolute lg:top-1/2 lg:left-[40.5%] lg:-translate-x-full lg:-translate-y-1/2 lg:z-20 lg:w-[34vw] lg:max-w-[470px] pointer-events-none">
-            <div id="performa-plane-anim-wrap" class="relative will-change-transform w-full">
-                <div class="plane-ambient-float relative w-full flex justify-end">
-                    <img 
-                        id="performa-plane-img"
-                        src="{{ asset('images/landing/performa-plane.png') }}" 
-                        alt="Trackivo Air Cargo Cargo Aircraft" 
-                        class="relative z-10 w-full h-auto object-contain select-none will-change-transform drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
-                        loading="lazy"
-                    />
+                <!-- Bidang Utama Hijau 100% Satu Warna Solid #111C16 dengan Kurva Bézier Halus Anggun -->
+                <path d="M -10,-10 L 820,-10 C 745,165 685,392 580,450 C 685,508 745,735 820,910 L -10,910 Z" 
+                      fill="#111C16" />
+
+                <!-- Garis Tepi Stroke Super Tipis dan Halus di Sepanjang Kurva Bukaan -->
+                <path d="M 820,-10 C 745,165 685,392 580,450 C 685,508 745,735 820,910" 
+                      fill="none" 
+                      stroke="rgba(255,255,255,0.07)" 
+                      stroke-width="1.5" />
+            </svg>
+
+            <!-- Visual Pesawat Kargo Terkunci Presisi di Titik Belahan (Desktop lg: Absolute Lock 40.5%, 50%) -->
+            <div class="lg:absolute lg:top-1/2 lg:left-[40.5%] lg:-translate-x-full lg:-translate-y-1/2 lg:z-10 lg:w-[34vw] lg:max-w-[470px] pointer-events-none">
+                <div id="performa-plane-anim-wrap" class="relative will-change-transform w-full">
+                    <div class="plane-ambient-float relative w-full flex justify-end">
+                        <img 
+                            id="performa-plane-img"
+                            src="{{ asset('images/landing/performa-plane.png') }}" 
+                            alt="Trackivo Air Cargo Cargo Aircraft" 
+                            class="relative z-10 w-full h-auto object-contain select-none will-change-transform drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
+                            loading="lazy"
+                        />
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- 2 Metrik Minimalis Terpisah di Pojok Kiri Bawah Area Hijau Solid #111C16 (Desktop lg:) -->
-        <div class="hidden lg:flex lg:absolute lg:bottom-10 lg:left-10 xl:left-14 lg:z-20 w-auto items-center gap-8 pt-4 border-t border-white/15">
+        <!-- LAYER 3 (Desktop lg:): 2 Metrik Minimalis Terpisah di Pojok Kiri Bawah Area Hijau Solid #111C16 (z-30) -->
+        <div id="performa-stats-wrap" class="hidden lg:flex lg:absolute lg:bottom-10 lg:left-10 xl:left-14 lg:z-30 w-auto items-center gap-8 pt-4 border-t border-white/15 will-change-[opacity,transform]">
             <div>
                 <span class="block font-light text-3xl sm:text-4xl text-[#F5F2EB] tracking-tight" style="font-family: 'Manrope', sans-serif; font-weight: 300;">98%</span>
                 <span class="block text-xs text-[#F5F2EB]/70 mt-1 font-normal" style="font-family: 'Plus Jakarta Sans', sans-serif;">Akurasi Status Pengiriman</span>
@@ -962,6 +999,7 @@
                 </div>
 
             </div>
+        </div>
         </div>
     </section>
 
@@ -1373,9 +1411,9 @@
             const layananBgPhoto = document.getElementById('layanan-bg-photo');
 
             const photoConfigs = [
-                { transform: 'scale(1)', objectPosition: '50% 50%' },
-                { transform: 'scale(1.04)', objectPosition: '58% 46%' },
-                { transform: 'scale(1.07)', objectPosition: '44% 54%' }
+                'translate3d(0%, 0%, 0) scale(1)',
+                'translate3d(-1.2%, 0.8%, 0) scale(1.04)',
+                'translate3d(1.5%, -1.2%, 0) scale(1.07)'
             ];
 
             function activateLayananItem(index) {
@@ -1417,8 +1455,7 @@
                 });
 
                 if (layananBgPhoto && photoConfigs[index]) {
-                    layananBgPhoto.style.transform = photoConfigs[index].transform;
-                    layananBgPhoto.style.objectPosition = photoConfigs[index].objectPosition;
+                    layananBgPhoto.style.transform = photoConfigs[index];
                 }
             }
 
@@ -1579,86 +1616,113 @@
                 item.addEventListener('mouseenter', () => activatePerformaItem(item));
             });
 
-            // Animasi Scroll Glide Pesawat Kargo Trackivo (#performa)
-            const planeUnit = document.getElementById('performa-plane-anim-wrap');
-            const performaSection = document.getElementById('performa');
+            // Animasi Auto-Play Tirai Hijau & Pesawat Kargo Trackivo (#performa)
+            function initPerformaAnimation() {
+                const performaSection = document.getElementById('performa');
+                if (!performaSection) return;
 
-            let currentPlaneProgress = 0;
-            let targetPlaneProgress = 0;
-            let isPlaneLoopRunning = false;
+                let revealRafId = null;
 
-            function calculatePlaneTargetProgress() {
-                if (!performaSection) return 0;
-                const rect = performaSection.getBoundingClientRect();
-                const windowHeight = window.innerHeight;
+                function revealPerforma() {
+                    if (performaSection.classList.contains('is-revealed')) return;
+                    if (performaSection.classList.contains('is-resetting')) {
+                        performaSection.classList.remove('is-resetting');
+                        void performaSection.offsetWidth;
+                    }
+                    if (revealRafId !== null) {
+                        cancelAnimationFrame(revealRafId);
+                    }
+                    revealRafId = requestAnimationFrame(() => {
+                        performaSection.classList.add('is-revealed');
+                        revealRafId = null;
+                    });
+                }
 
-                // Mulai meluncur saat seksi memasuki viewport (0.95)
-                const enterStart = windowHeight * 0.95;
-                // Posisi optimal tercapai saat seksi berada di viewport atas (0.05)
-                const enterEnd = windowHeight * 0.05;
+                function resetPerforma() {
+                    if (revealRafId !== null) {
+                        cancelAnimationFrame(revealRafId);
+                        revealRafId = null;
+                    }
+                    if (!performaSection.classList.contains('is-revealed') && !performaSection.classList.contains('is-resetting')) {
+                        return;
+                    }
+                    performaSection.classList.add('is-resetting');
+                    performaSection.classList.remove('is-revealed');
+                    void performaSection.offsetWidth;
+                }
 
-                const rawProgress = (enterStart - rect.top) / (enterStart - enterEnd);
-                const clampedProgress = Math.max(0, Math.min(1, rawProgress));
-                return 1 - Math.pow(1 - clampedProgress, 3);
+                function revealPerformaInstant() {
+                    if (revealRafId !== null) {
+                        cancelAnimationFrame(revealRafId);
+                        revealRafId = null;
+                    }
+                    if (performaSection.classList.contains('is-revealed') && !performaSection.classList.contains('is-resetting')) {
+                        return;
+                    }
+                    performaSection.classList.add('is-resetting');
+                    performaSection.classList.add('is-revealed');
+                    void performaSection.offsetWidth;
+                    performaSection.classList.remove('is-resetting');
+                }
+
+                function checkPerformaViewport() {
+                    if (window.innerWidth < 1024) {
+                        performaSection.classList.remove('is-resetting');
+                        performaSection.classList.add('is-revealed');
+                        return;
+                    }
+
+                    const rect = performaSection.getBoundingClientRect();
+                    const vh = window.innerHeight || document.documentElement.clientHeight;
+
+                    if (rect.top >= vh) {
+                        resetPerforma();
+                        return;
+                    }
+
+                    if (rect.bottom <= 0) {
+                        revealPerformaInstant();
+                        return;
+                    }
+
+                    if (rect.top < vh * 0.88 && rect.bottom > vh * 0.12) {
+                        revealPerforma();
+                    }
+                }
+
+                if ('IntersectionObserver' in window) {
+                    const performaObserver = new IntersectionObserver((entries) => {
+                        entries.forEach((entry) => {
+                            if (entry.target !== performaSection) return;
+                            checkPerformaViewport();
+                        });
+                    }, {
+                        threshold: [0, 0.12]
+                    });
+                    performaObserver.observe(performaSection);
+                }
+
+                let scrollTicking = false;
+                function onPerformaScrollOrResize() {
+                    if (scrollTicking) return;
+                    scrollTicking = true;
+                    requestAnimationFrame(() => {
+                        scrollTicking = false;
+                        checkPerformaViewport();
+                    });
+                }
+
+                window.addEventListener('scroll', onPerformaScrollOrResize, { passive: true });
+                window.addEventListener('resize', onPerformaScrollOrResize, { passive: true });
+
+                checkPerformaViewport();
             }
 
-            function runPlaneLoop() {
-                if (!planeUnit) return;
-                if (prefersReducedMotion) {
-                    planeUnit.style.transform = 'translate3d(0, 0, 0) scale(1)';
-                    planeUnit.style.opacity = '1';
-                    return;
-                }
-
-                targetPlaneProgress = calculatePlaneTargetProgress();
-                currentPlaneProgress += (targetPlaneProgress - currentPlaneProgress) * 0.045;
-
-                if (Math.abs(targetPlaneProgress - currentPlaneProgress) < 0.0005) {
-                    currentPlaneProgress = targetPlaneProgress;
-                }
-
-                // Gerak meluncur mikro yang lembut pada sumbu X (menjaga sumbu Y tetap terkunci presisi di titik belahan)
-                const currentTranslateX = 8 * (1 - currentPlaneProgress);
-                const currentScale = 0.985 + (0.015 * currentPlaneProgress);
-                const currentOpacity = 0.75 + (0.25 * currentPlaneProgress);
-
-                planeUnit.style.transform = `translate3d(${currentTranslateX.toFixed(2)}px, 0px, 0) scale(${currentScale.toFixed(3)})`;
-                planeUnit.style.opacity = currentOpacity.toFixed(3);
-
-                if (Math.abs(targetPlaneProgress - currentPlaneProgress) >= 0.0005) {
-                    requestAnimationFrame(runPlaneLoop);
-                } else {
-                    isPlaneLoopRunning = false;
-                }
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initPerformaAnimation, { once: true });
+            } else {
+                initPerformaAnimation();
             }
-
-            function requestPlaneUpdate() {
-                if (prefersReducedMotion) return;
-                if (!isPlaneLoopRunning) {
-                    isPlaneLoopRunning = true;
-                    requestAnimationFrame(runPlaneLoop);
-                }
-            }
-
-            if (planeUnit) {
-                if (prefersReducedMotion) {
-                    planeUnit.style.transform = 'translate3d(0, 0, 0) scale(1)';
-                    planeUnit.style.opacity = '1';
-                } else {
-                    requestPlaneUpdate();
-                }
-            }
-
-            window.addEventListener('scroll', requestPlaneUpdate, { passive: true });
-            window.addEventListener('resize', requestPlaneUpdate, { passive: true });
-
-            document.querySelectorAll('a[href="#performa"]').forEach(link => {
-                link.addEventListener('click', () => {
-                    requestPlaneUpdate();
-                    const interval = setInterval(requestPlaneUpdate, 50);
-                    setTimeout(() => clearInterval(interval), 1200);
-                });
-            });
 
             // -----------------------------------------------------------------
             // 7. SEKSI 6 — INTERACTIVE SHIPMENT TIMELINE BOARD
