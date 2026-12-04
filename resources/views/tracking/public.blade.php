@@ -71,23 +71,32 @@
         .leaflet-container {
             font-family: inherit;
         }
+        @media (max-width: 767px) {
+            .no-scrollbar::-webkit-scrollbar {
+                display: none;
+            }
+            .no-scrollbar {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen bg-[#E9EAE4] text-[#1C1E1B] antialiased flex flex-col justify-between">
 
     <!-- Top Navigation Bar -->
     <header class="w-full max-w-6xl mx-auto px-4 sm:px-6 pt-5 pb-2">
-        <nav class="flex items-center justify-between">
+        <nav class="flex items-center justify-between max-md:gap-2">
             <!-- Brand Logo in Dark-Sage Badge -->
             <a href="{{ url('/') }}" class="group inline-flex items-center transition shrink-0">
-                <div class="bg-[#243329] hover:bg-[#1E3126] group-hover:bg-[#1E3126] px-4 py-2 rounded-full border border-white/10 flex items-center shadow-sm transition">
-                    <img src="{{ asset('images/logonama.png') }}" alt="Trackivo Logo" class="h-6 sm:h-7 w-auto object-contain">
+                <div class="bg-[#243329] hover:bg-[#1E3126] group-hover:bg-[#1E3126] px-4 py-2 max-md:h-9 max-md:px-3 max-md:py-1.5 rounded-full border border-white/10 flex items-center justify-center shadow-sm transition">
+                    <img src="{{ asset('images/logonama.png') }}" alt="Trackivo Logo" class="h-4 md:h-7 w-auto object-contain">
                 </div>
             </a>
 
             <!-- Right Action: Navigation Links -->
-            <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
-                <a href="{{ url('/') }}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-transparent hover:bg-[#16231B]/[0.06] border border-[#16231B]/15 text-[#16231B] text-xs leading-4 font-semibold whitespace-nowrap transition">
+            <div class="flex items-center gap-1.5 md:gap-2.5 shrink-0">
+                <a href="{{ url('/') }}" class="inline-flex items-center justify-center gap-1.5 max-md:gap-1 px-4 py-2 max-md:h-9 max-md:px-2.5 max-md:py-1.5 rounded-full bg-transparent hover:bg-[#16231B]/[0.06] border border-[#16231B]/15 text-[#16231B] text-xs max-md:text-[11px] leading-4 font-semibold whitespace-nowrap transition">
                     <svg class="w-3.5 h-3.5 text-[#4E6E58] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
                     </svg>
@@ -96,14 +105,14 @@
                 </a>
 
                 @auth
-                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-[#243329] hover:bg-[#1B271F] border border-transparent text-white text-xs leading-4 font-semibold whitespace-nowrap shadow-sm transition">
+                    <a href="{{ route('dashboard') }}" class="inline-flex items-center justify-center gap-1.5 max-md:gap-1 px-4 py-2 max-md:h-9 max-md:px-2.5 max-md:py-1.5 rounded-full bg-[#243329] hover:bg-[#1B271F] border border-transparent text-white text-xs max-md:text-[11px] leading-4 font-semibold whitespace-nowrap shadow-sm transition">
                         <span>Kembali ke Dashboard</span>
                         <svg class="w-3.5 h-3.5 text-[#C8D3BE] shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                         </svg>
                     </a>
                 @else
-                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-full bg-white hover:bg-[#F5F6F1] text-[#243329] border border-[#DFE1D8] text-xs leading-4 font-semibold whitespace-nowrap shadow-sm transition">
+                    <a href="{{ route('login') }}" class="inline-flex items-center justify-center gap-1.5 max-md:gap-1 px-4 py-2 max-md:h-9 max-md:px-2.5 max-md:py-1.5 rounded-full bg-white hover:bg-[#F5F6F1] text-[#243329] border border-[#DFE1D8] text-xs max-md:text-[11px] leading-4 font-semibold whitespace-nowrap shadow-sm transition">
                         <span>Masuk ke Portal</span>
                         <svg class="w-3.5 h-3.5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H7M17 7v10" />
@@ -198,7 +207,7 @@
                         </div>
 
                         <!-- Status Badges -->
-                        <div class="flex flex-wrap items-center gap-2">
+                        <div class="flex flex-wrap items-center gap-2 max-md:flex-nowrap max-md:gap-1.5 max-md:overflow-x-auto max-md:max-w-full no-scrollbar">
                             <!-- Status Pengiriman Lembut -->
                             @php
                                 $normalizedStatus = strtoupper((string) $shipment->status);
@@ -215,22 +224,22 @@
                                     'CANCELLED'  => 'bg-[#F9E6E6] text-[#B84242] border-[#F0C9C9]',
                                 ];
                             @endphp
-                            <span class="inline-flex items-center space-x-1.5 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider border {{ $statusStyles[$normalizedStatus] ?? 'bg-[#F0F2ED] text-[#4F594D] border-[#DCE0D7]' }}">
-                                <span class="w-2 h-2 rounded-full bg-current"></span>
+                            <span class="inline-flex items-center space-x-1.5 max-md:space-x-0 max-md:gap-1 px-3.5 py-1.5 max-md:px-2 max-md:py-1 rounded-full text-xs max-md:text-[10px] max-md:leading-none font-bold uppercase tracking-wider max-md:tracking-normal max-md:whitespace-nowrap max-md:shrink-0 border {{ $statusStyles[$normalizedStatus] ?? 'bg-[#F0F2ED] text-[#4F594D] border-[#DCE0D7]' }}">
+                                <span class="w-2 h-2 max-md:w-1.5 max-md:h-1.5 rounded-full bg-current max-md:shrink-0"></span>
                                 <span>STATUS: {{ $shipment->status }}</span>
                             </span>
 
                             <!-- Ketepatan Waktu / Delay -->
                             @if($delayAnalysis && $delayAnalysis['is_delayed'])
-                                <span class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#F9E6E6] text-[#B84242] border border-[#F0C9C9]">
-                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <span class="inline-flex items-center space-x-1 max-md:space-x-0 max-md:gap-1 px-3 py-1.5 max-md:px-2 max-md:py-1 rounded-full text-xs max-md:text-[10px] max-md:leading-none font-bold uppercase tracking-wider max-md:tracking-normal max-md:whitespace-nowrap max-md:shrink-0 bg-[#F9E6E6] text-[#B84242] border border-[#F0C9C9]">
+                                    <svg class="w-3.5 h-3.5 max-md:w-3 max-md:h-3 max-md:shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                                     </svg>
                                     <span>DELAY (+{{ $delayAnalysis['delay_hours'] }} Jam)</span>
                                 </span>
                             @else
-                                <span class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-[#E6F0E9] text-[#2F6846] border border-[#C8DACD]">
-                                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <span class="inline-flex items-center space-x-1 max-md:space-x-0 max-md:gap-1 px-3 py-1.5 max-md:px-2 max-md:py-1 rounded-full text-xs max-md:text-[10px] max-md:leading-none font-bold uppercase tracking-wider max-md:tracking-normal max-md:whitespace-nowrap max-md:shrink-0 bg-[#E6F0E9] text-[#2F6846] border border-[#C8DACD]">
+                                    <svg class="w-3.5 h-3.5 max-md:w-3 max-md:h-3 max-md:shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
                                     </svg>
                                     <span>ON-TIME</span>
@@ -238,17 +247,17 @@
                             @endif
 
                             <!-- Moda Transportasi -->
-                            <span class="inline-flex items-center space-x-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-[#F5F6F1] text-[#35473A] border border-[#DFE1D8]">
+                            <span class="inline-flex items-center space-x-1 max-md:space-x-0 max-md:gap-1 px-3 py-1.5 max-md:px-2 max-md:py-1 rounded-full text-xs max-md:text-[10px] max-md:leading-none font-semibold max-md:whitespace-nowrap max-md:shrink-0 bg-[#F5F6F1] text-[#35473A] border border-[#DFE1D8]">
                                 @if($shipment->transport_mode === 'AIR')
-                                    <svg class="w-3.5 h-3.5 text-[#556E5C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <svg class="w-3.5 h-3.5 max-md:w-3 max-md:h-3 max-md:shrink-0 text-[#556E5C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                                     </svg>
                                 @elseif($shipment->transport_mode === 'OCEAN')
-                                    <svg class="w-3.5 h-3.5 text-[#556E5C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <svg class="w-3.5 h-3.5 max-md:w-3 max-md:h-3 max-md:shrink-0 text-[#556E5C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
                                     </svg>
                                 @else
-                                    <svg class="w-3.5 h-3.5 text-[#556E5C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <svg class="w-3.5 h-3.5 max-md:w-3 max-md:h-3 max-md:shrink-0 text-[#556E5C]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4" />
                                     </svg>
                                 @endif
@@ -360,17 +369,17 @@
                         </div>
 
                         <!-- Legend -->
-                        <div class="flex flex-wrap items-center gap-2 text-[11px] font-semibold">
-                            <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#243329] text-white">
-                                <span class="h-2 w-2 rounded-full bg-white"></span>
+                        <div class="flex max-md:flex-nowrap md:flex-wrap items-center max-md:gap-1.5 md:gap-2 max-md:text-[10.5px] md:text-[11px] font-semibold">
+                            <span class="inline-flex items-center max-md:space-x-1 md:space-x-1.5 max-md:px-2 sm:px-2.5 md:px-3 py-1 rounded-full bg-[#243329] text-white whitespace-nowrap">
+                                <span class="max-md:h-1.5 max-md:w-1.5 md:h-2 md:w-2 rounded-full bg-white shrink-0"></span>
                                 <span>Origin Hub</span>
                             </span>
-                            <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#F7EFE1] text-[#9A6721] border border-[#E6D8BF]">
-                                <span class="h-2 w-2 rounded-full bg-[#9A6721]"></span>
+                            <span class="inline-flex items-center max-md:space-x-1 md:space-x-1.5 max-md:px-2 sm:px-2.5 md:px-3 py-1 rounded-full bg-[#F7EFE1] text-[#9A6721] border border-[#E6D8BF] whitespace-nowrap">
+                                <span class="max-md:h-1.5 max-md:w-1.5 md:h-2 md:w-2 rounded-full bg-[#9A6721] shrink-0"></span>
                                 <span>Checkpoint</span>
                             </span>
-                            <span class="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-[#E6F0E9] text-[#2F6846] border border-[#C8DACD]">
-                                <span class="h-2 w-2 rounded-full bg-[#2F6846]"></span>
+                            <span class="inline-flex items-center max-md:space-x-1 md:space-x-1.5 max-md:px-2 sm:px-2.5 md:px-3 py-1 rounded-full bg-[#E6F0E9] text-[#2F6846] border border-[#C8DACD] whitespace-nowrap">
+                                <span class="max-md:h-1.5 max-md:w-1.5 md:h-2 md:w-2 rounded-full bg-[#2F6846] shrink-0"></span>
                                 <span>Destination Hub</span>
                             </span>
                         </div>
@@ -403,7 +412,7 @@
 
                 <!-- 3. Timeline Riwayat Checkpoint (Terbaru di atas) -->
                 <div class="bg-white rounded-[24px] border border-[#DFE1D8]/80 shadow-[0_4px_20px_rgba(28,30,27,0.04)] p-6 sm:p-8">
-                    <div class="flex items-center justify-between pb-4 mb-6 border-b border-[#DFE1D8]/60">
+                    <div class="flex max-md:flex-col max-md:items-start max-md:gap-2.5 md:flex-row md:items-center md:justify-between pb-4 mb-6 border-b border-[#DFE1D8]/60">
                         <div>
                             <h3 class="text-sm font-bold text-[#1C1E1B] uppercase tracking-wider">
                                 Riwayat Perjalanan & Checkpoint Kargo
@@ -412,7 +421,7 @@
                                 Catatan pembaruan kronologis status dan lokasi kargo (urutan terbaru di posisi teratas).
                             </p>
                         </div>
-                        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[#F5F6F1] text-[#556E5C] border border-[#DFE1D8]">
+                        <span class="max-md:inline-flex max-md:items-center max-md:whitespace-nowrap max-md:shrink-0 max-md:font-medium md:font-semibold text-xs px-3 py-1 rounded-full bg-[#F5F6F1] text-[#556E5C] border border-[#DFE1D8]">
                             {{ $timelineEvents->count() }} Checkpoint Tercatat
                         </span>
                     </div>

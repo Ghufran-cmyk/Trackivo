@@ -353,6 +353,57 @@
             }
         }
 
+        /* Seksi #hero & #performa — Penyesuaian Khusus Mobile (< 1024px) */
+        @media (max-width: 1023px) {
+            #hero-tilt-wrapper {
+                transform: none !important;
+            }
+            .hero-mobile-img-mask {
+                -webkit-mask-image: linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 1) 0%,
+                    rgba(0, 0, 0, 1) 42%,
+                    rgba(0, 0, 0, 0.88) 55%,
+                    rgba(0, 0, 0, 0.62) 68%,
+                    rgba(0, 0, 0, 0.30) 80%,
+                    rgba(0, 0, 0, 0.08) 91%,
+                    rgba(0, 0, 0, 0) 100%
+                );
+                mask-image: linear-gradient(
+                    to bottom,
+                    rgba(0, 0, 0, 1) 0%,
+                    rgba(0, 0, 0, 1) 42%,
+                    rgba(0, 0, 0, 0.88) 55%,
+                    rgba(0, 0, 0, 0.62) 68%,
+                    rgba(0, 0, 0, 0.30) 80%,
+                    rgba(0, 0, 0, 0.08) 91%,
+                    rgba(0, 0, 0, 0) 100%
+                );
+            }
+            .hero-mobile-bottom-scrim {
+                background: linear-gradient(
+                    to bottom,
+                    rgba(17, 28, 22, 0) 0%,
+                    rgba(17, 28, 22, 0.08) 22%,
+                    rgba(17, 28, 22, 0.24) 42%,
+                    rgba(17, 28, 22, 0.48) 60%,
+                    rgba(17, 28, 22, 0.74) 76%,
+                    rgba(17, 28, 22, 0.92) 89%,
+                    rgba(17, 28, 22, 1) 100%
+                );
+            }
+            #performa .integrity-curtain-group {
+                transform: none !important;
+                animation: none !important;
+            }
+            #performa .performa-mobile-plane-img {
+                transform: rotate(90deg);
+                transform-origin: center center;
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
         .layanan-accordion-content {
             display: grid;
             grid-template-rows: 0fr;
@@ -455,22 +506,23 @@
     <!-- ===================================================================== -->
     <section id="hero" class="relative h-[100svh] min-h-[620px] max-h-[960px] overflow-hidden flex items-end pb-16 sm:pb-20 lg:items-center lg:pb-0 bg-[#111C16]" style="perspective: 1000px;">
         <!-- Lapisan Foto Hero Utuh dengan Pembungkus Sedikit Diperbesar & Efek 3D Cursor Tilt Parallax -->
-        <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-            <div class="w-full h-full scale-[1.04] overflow-hidden">
+        <div class="absolute inset-x-0 top-0 h-[72svh] min-h-[450px] max-h-[660px] lg:inset-0 lg:h-full lg:min-h-0 lg:max-h-none z-0 overflow-hidden pointer-events-none">
+            <div class="w-full h-full scale-100 lg:scale-[1.04] overflow-hidden">
                 <div id="hero-tilt-wrapper" class="w-full h-full will-change-transform" style="transform-style: preserve-3d; backface-visibility: hidden;">
-                    <img src="{{ asset('images/landing/hero-crane.jpg') }}" alt="Trackivo Container Terminal & Logistics" class="w-full h-full object-cover object-[center_35%] lg:object-center select-none" />
+                    <img src="{{ asset('images/landing/hero-crane.jpg') }}" alt="Trackivo Container Terminal & Logistics" class="hero-mobile-img-mask w-full h-full object-cover object-[56.5%_42%] lg:object-center select-none" />
                 </div>
             </div>
 
             <!-- Lapisan Gradasi Kiri: Lembut Terarah Menjaga Keterbacaan Teks (Area Kontainer Tetap Terang Alami) -->
-            <div class="absolute inset-0 bg-gradient-to-r from-[#111C16]/75 via-[#111C16]/25 to-transparent pointer-events-none"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#111C16]/35 via-transparent to-[#111C16]/25 lg:from-[#111C16]/75 lg:via-[#111C16]/25 lg:to-transparent pointer-events-none"></div>
 
-            <!-- Lapisan Gradasi Bawah Khusus Mobile: Memastikan teks Hero di paruh bawah terbaca 100% tanpa menabrak kontainer -->
-            <div class="lg:hidden absolute inset-x-0 bottom-0 h-[55%] bg-gradient-to-t from-[#111C16]/85 via-[#111C16]/45 to-transparent pointer-events-none"></div>
+            <!-- Lapisan Gradasi Atas & Bawah Khusus Mobile: Menyatu mulus dengan latar gelap tanpa garis batas foto -->
+            <div class="lg:hidden absolute inset-x-0 top-0 h-[22%] bg-gradient-to-b from-[#111C16]/65 to-transparent pointer-events-none"></div>
+            <div class="lg:hidden absolute inset-x-0 bottom-0 h-[56%] hero-mobile-bottom-scrim pointer-events-none"></div>
         </div>
 
         <!-- Kontainer Headline Hero: Bagian Bawah di Mobile & Pas di Tengah Vertikal di Desktop -->
-        <div class="absolute inset-0 z-10 flex items-end pb-16 sm:pb-20 lg:items-center lg:pb-0 pointer-events-none">
+        <div class="absolute inset-0 z-10 flex items-end pb-14 sm:pb-16 lg:items-center lg:pb-0 pointer-events-none">
             <div class="w-full max-w-[1440px] mx-auto px-6 sm:px-10 lg:px-14">
                 <!-- Headline Editorial Display di Sisi Kiri (Tanpa Elemen Lain di Bawahnya) -->
                 <div class="max-w-4xl editorial-reveal pointer-events-auto">
@@ -892,15 +944,15 @@
 
         <!-- BLOK 1 MOBILE: Latar Hijau Solid #111C16 Berisi Pesawat & 2 Metrik (lg:contents agar transparan/menyatu di desktop) -->
         <div class="w-full bg-[#111C16] lg:bg-transparent lg:contents">
-            <div class="w-full px-6 pt-24 pb-10 lg:p-0 flex lg:hidden flex-col justify-center items-center relative z-10 editorial-reveal mb-0">
-                <!-- Wrapper Pesawat Kargo Mobile -->
-                <div class="relative w-full flex justify-center">
+            <div class="w-full px-6 pt-28 pb-10 sm:pt-32 lg:p-0 flex lg:hidden flex-col justify-center items-center relative z-10 editorial-reveal mb-0">
+                <!-- Wrapper Pesawat Kargo Mobile (Diputar 90deg agar hidung menghadap ke atas) -->
+                <div class="relative w-full flex justify-center py-6 sm:py-8">
                     <div class="relative will-change-transform w-full flex justify-center">
                         <div class="relative w-full flex justify-center">
                             <img 
                                 src="{{ asset('images/landing/performa-plane.png') }}" 
                                 alt="Trackivo Air Cargo Cargo Aircraft" 
-                                class="relative z-10 w-[86%] sm:w-[78%] max-w-[420px] h-auto object-contain select-none drop-shadow-[0_18px_28px_rgba(0,0,0,0.45)]"
+                                class="performa-mobile-plane-img relative z-10 w-[76%] max-w-[300px] sm:max-w-[340px] h-auto object-contain select-none drop-shadow-[0_14px_24px_rgba(0,0,0,0.45)]"
                                 loading="lazy"
                             />
                         </div>
@@ -908,7 +960,7 @@
                 </div>
 
                 <!-- 2 Metrik Mobile -->
-                <div class="mt-6 w-full max-w-[420px] flex items-center justify-between sm:justify-start sm:gap-10 pt-4 border-t border-white/15">
+                <div class="mt-8 w-full max-w-[420px] flex items-center justify-between sm:justify-start sm:gap-10 pt-4 border-t border-white/15">
                     <div>
                         <span class="block font-light text-3xl sm:text-4xl text-[#F5F2EB] tracking-tight" style="font-family: 'Manrope', sans-serif; font-weight: 300;">98%</span>
                         <span class="block text-xs text-[#F5F2EB]/70 mt-1 font-normal" style="font-family: 'Plus Jakarta Sans', sans-serif;">Akurasi Status Pengiriman</span>
